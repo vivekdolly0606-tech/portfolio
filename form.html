@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Registration Form — Vivek M R</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* small extra style for form page */
+    .form-box{max-width:700px;margin:18px auto;padding:18px;background:#fff;border-radius:8px;}
+    label{display:block;margin-top:12px;font-weight:700}
+    input, select, textarea{width:100%;padding:10px;margin-top:6px;border:1px solid #ccc;border-radius:6px}
+    .submit-btn{margin-top:14px;background:var(--accent,#007BFF);color:#fff;padding:10px 14px;border-radius:6px;border:none;cursor:pointer}
+    .result-box{margin-top:18px;padding:16px;border-radius:8px;background:#e9f7ef;border:1px solid #28a745}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Online Registration Form</h1>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Bio-data</a>
+      <a href="resume.html">Resume</a>
+      <a href="form.html" class="active">Registration</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-box">
+      <form id="regForm" novalidate>
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="phone">Phone (10 digits)</label>
+        <input id="phone" name="phone" type="text" required pattern="\d{10}" maxlength="10">
+
+        <label for="course">Select Course</label>
+        <select id="course" name="course" required>
+          <option value="">--Choose--</option>
+          <option>Web Development</option>
+          <option>Data Science</option>
+          <option>AI & ML</option>
+        </select>
+
+        <button type="submit" class="submit-btn">Submit Application</button>
+      </form>
+
+      <!-- result area (hidden until success) -->
+      <div id="result" class="result-box" style="display:none"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><p>© <span id="year"></span> Vivek M R</p></footer>
+  <script>
+    // helper to escape text
+    function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    document.addEventListener('DOMContentLoaded', function(){
+      // fill year
+      document.querySelectorAll('#year').forEach(e=> e.textContent = new Date().getFullYear());
+
+      const form = document.getElementById('regForm');
+      const result = document.getElementById('result');
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+
+        // simple validation
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const phone = form.phone.value.trim();
+        const course = form.course.value;
+
+        if(!name){ alert('Enter name'); form.name.focus(); return; }
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ alert('Enter valid email'); form.email.focus(); return; }
+        if(!/^[0-9]{10}$/.test(phone)){ alert('Phone must be 10 digits'); form.phone.focus(); return; }
+        if(!course){ alert('Select a course'); form.course.focus(); return; }
+
+        // show formatted result (same style as your PDF output)
+        result.style.display = 'block';
+        result.innerHTML = `
+          <h3 style="color:#28a745;margin:0 0 8px 0">Registration Successful</h3>
+          <p><strong>Name:</strong> ${esc(name)}</p>
+          <p><strong>Email:</strong> ${esc(email)}</p>
+          <p><strong>Phone:</strong> ${esc(phone)}</p>
+          <p><strong>Course:</strong> ${esc(course)}</p>
+        `;
+
+        // optionally reset form
+        // form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
